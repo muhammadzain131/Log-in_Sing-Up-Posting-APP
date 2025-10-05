@@ -1,0 +1,99 @@
+/* style.css - shared dark glass + page styles */
+:root{
+  --bg:#0b0f13;
+  --glass: rgba(255,255,255,0.03);
+  --accent: #6ee7b7;
+  --accent-2: #7c5cff;
+  --muted: rgba(255,255,255,0.65);
+  --glass-border: rgba(255,255,255,0.06);
+  --radius: 20px;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:#fff}
+
+/* ---------- Container used for login/signup pages (fit inside phone) ---------- */
+.page-wrap{
+  min-height:100vh; /* for full iframe height */
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  background: transparent;
+  overflow:hidden;
+}
+
+/* Card (glass) used on the pages */
+.card{
+  width:100%;
+  max-width:420px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+  border:1px solid var(--glass-border);
+  border-radius:16px;
+  padding:20px;
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+  backdrop-filter: blur(10px) saturate(120%);
+  color: #fff;
+}
+
+/* header */
+.header{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  margin-bottom:12px;
+}
+.logo{
+  height:48px;width:48px;border-radius:12px;display:grid;place-items:center;
+  background: linear-gradient(135deg,var(--accent-2), var(--accent));color:#05101a;font-weight:700;font-size:20px;
+}
+h1{font-size:18px;margin:0}
+.lead{color:var(--muted);font-size:13px;margin-top:4px}
+
+/* form */
+form{display:flex;flex-direction:column;gap:12px;margin-top:10px}
+.input{
+  display:flex;align-items:center;padding:12px 14px;border-radius:12px;background:var(--glass);border:1px solid transparent;
+}
+.input input{flex:1;background:transparent;border:0;outline:none;color:inherit;font-size:15px}
+.small{font-size:13px;color:var(--muted)}
+.row{display:flex;justify-content:space-between;align-items:center}
+
+/* buttons */
+.btn{
+  padding:12px;border-radius:12px;border:0;cursor:pointer;font-weight:700;font-size:15px;
+  background: linear-gradient(90deg,var(--accent),var(--accent-2));color:#05101a;width:100%;
+}
+.link{
+  color:var(--accent);text-decoration:none;font-weight:600;
+}
+
+/* message & error */
+#msg{font-size:13px;color:var(--muted)}
+.error{color:#ff6b6b;font-size:13px}
+
+/* ---------- index.html phone frame styles ---------- */
+/* Put these under index.html (we'll also link style.css there) */
+.phone {
+  width: 360px;
+  height: 740px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 40px;
+  border: 2px solid rgba(255,255,255,0.08);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 0 30px rgba(255,255,255,0.03);
+  backdrop-filter: blur(12px) saturate(120%);
+  position: relative;
+  overflow: hidden;
+  display:flex;flex-direction:column;
+}
+.notch{width:120px;height:18px;background:rgba(255,255,255,0.06);border-radius:12px;margin:12px auto}
+.phone iframe{flex:1;border:none;width:100%;height:100%;background:transparent}
+.phone .buttons{display:flex;gap:10px;padding:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-top:1px solid rgba(255,255,255,0.04)}
+.phone .buttons button{flex:1;padding:10px;border-radius:12px;border:0;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#05101a;font-weight:700;cursor:pointer}
+.phone .buttons button:hover{transform:translateY(-2px);transition:0.18s}
+
+/* responsive: phone expands on narrow screens */
+@media (max-width:450px){
+  .phone{width:100%;height:100%;border-radius:0;box-shadow:none}
+  .page-wrap{padding:12px}
+}

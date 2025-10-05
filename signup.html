@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign up — Zany</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="page-wrap">
+    <div class="card" style="width:320px">
+      <div class="header">
+        <div class="logo">Z</div>
+        <div>
+          <h1>Create account</h1>
+          <div class="lead">Join Zany — quick & simple</div>
+        </div>
+      </div>
+
+      <form id="signupForm" onsubmit="return false;">
+        <div class="input"><input id="emailS" type="email" placeholder="Email" required autocomplete="email" /></div>
+        <div class="input"><input id="passwordS" type="password" placeholder="Password (min 6 chars)" required minlength="6" autocomplete="new-password" /></div>
+
+        <div style="display:flex;gap:10px;">
+          <div style="flex:1"><button id="signupBtn" class="btn">Create account</button></div>
+        </div>
+
+        <div style="text-align:center;margin-top:12px;font-size:13px">
+          Already have an account? <a class="link" href="login.html">Sign in</a>
+        </div>
+
+        <p id="msg" style="margin-top:10px"></p>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { supabase } from "./supabase.js";
+
+    const emailEl = document.getElementById('emailS');
+    const pwdEl = document.getElementById('passwordS');
+    const msg = document.getElementById('msg');
+    const signupBtn = document.getElementById('signupBtn');
+
+    signupBtn.addEventListener('click', async () => {
+      const email = emailEl.value.trim();
+      const password = pwdEl.value;
+
+      if (!email || password.length < 6) {
+        msg.textContent = 'Please enter a valid email and a password of at least 6 characters.';
+        return;
+      }
+
+      msg.textContent = 'Creating account...';
+      signupBtn.disabled = true;
+
+      try {
+        const { data, error } = await supabase.auth.signUp({ email, password });
+        if (error) {
+          msg.textContent = error.message;
+          signupBtn.disabled = false;
+          return;
+        }
+
+        msg.textContent = 'Signup successful! Please check your email to confirm.';
+        // optional: redirect to login after a short delay
+        setTimeout(() => {
+          if (window.top !== window.self) {
+            window.top.location.href = 'login.html';
+          } else {
+            window.location.href = 'login.html';
+          }
+        }, 1200);
+      } catch (err) {
+        msg.textContent = err.message || 'An error occurred';
+        signupBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

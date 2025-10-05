@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Zany — Mobile Preview</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* small extra to center page */
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        background: radial-gradient(
+            circle at top right,
+            rgba(110, 231, 183, 0.06) 0%,
+            transparent 35%
+          ),
+          radial-gradient(
+            circle at bottom left,
+            rgba(124, 92, 255, 0.06) 0%,
+            transparent 35%
+          ),
+          #0b0f13;
+        margin: 0;
+      }
+      .wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+      }
+      .hint {
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+        margin-bottom: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="phone" role="region" aria-label="Phone preview">
+        <div class="notch" aria-hidden="true"></div>
+        <iframe id="screen" src="login.html"></iframe>
+        <div class="buttons">
+          <button onclick="loadPage('login.html')">Login</button>
+          <button onclick="loadPage('signup.html')">Sign Up</button>
+        </div>
+      </div>
+      <div class="hint">
+        Use the buttons to switch pages inside the mobile frame
+      </div>
+    </div>
+
+    <script>
+      function loadPage(page) {
+        const frame = document.getElementById("screen");
+        // small fade effect by changing src after short opacity
+        frame.style.opacity = "0";
+        setTimeout(() => {
+          frame.src = page;
+          frame.style.opacity = "1";
+        }, 160);
+      }
+    </script>
+  </body>
+</html>
