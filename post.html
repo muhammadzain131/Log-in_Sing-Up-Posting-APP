@@ -1,207 +1,310 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Posts — Zany</title>
-  <link rel="stylesheet" href="style.css" />
-  <style>
-    .post-card {
-      background: rgba(255,255,255,0.03);
-      border: 1px solid rgba(255,255,255,0.06);
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-    }
-    .post-card h3 {
-      margin: 0 0 6px 0;
-      font-size: 16px;
-      color: var(--accent);
-    }
-    .post-card p {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0;
-    }
-    .controls {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .controls button {
-      flex: 1;
-      padding: 10px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 700;
-      cursor: pointer;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2));
-      color: #05101a;
-    }
-    #logoutBtn {
-      background: linear-gradient(90deg, #ff7070, #ff3b3b);
-      color: white;
-    }
-    #msg {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-  </style>
-</head>
-<body>
-  <div class="page-wrap">
-    <div class="card" style="width:360px;max-height:90vh;overflow:auto;">
-      <div class="header">
-        <div class="logo">Z</div>
-        <div>
-          <h1>Post Center</h1>
-          <div class="lead">Share your thoughts</div>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Posts — Zany</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      .post-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        border-radius: 12px;
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .post-card h3 {
+        margin: 0 0 6px 0;
+        font-size: 16px;
+        color: var(--accent);
+      }
+
+      .post-card p {
+        font-size: 14px;
+        color: var(--muted);
+        margin: 0;
+        margin-top: 10px;
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .controls button,
+      .like-btn {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        font-weight: 700;
+        cursor: pointer;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        color: #05101a;
+      }
+      #logoutBtn {
+        background: linear-gradient(90deg, #ff7070, #ff3b3b);
+        color: white;
+      }
+      #msg {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .like-btn {
+        margin-top: 10px;
+      }
+     
+    </style>
+  </head>
+  <body>
+    <div class="page-wrap">
+      <div class="card" style="width: 360px; max-height: 90vh; overflow: auto">
+        <div class="header">
+          <div class="logo">Z</div>
+          <div>
+            <h1>Post Center</h1>
+            <div class="lead">Share your thoughts</div>
+          </div>
         </div>
+
+        <form id="postForm" onsubmit="return false;">
+          <div class="input">
+            <input
+              id="postName"
+              type="text"
+              placeholder="Post Title"
+              required
+            />
+          </div>
+          <div class="input">
+            <input
+              id="postDesc"
+              type="text"
+              placeholder="Description"
+              required
+            />
+          </div>
+          <label
+            class="small"
+            style="display: flex; align-items: center; gap: 8px"
+          >
+            <input type="checkbox" id="privateChk" /> Private Post
+          </label>
+          <button id="createBtn" class="btn" style="margin-top: 10px">
+            Create Post
+          </button>
+          <p id="msg"></p>
+        </form>
+
+        <div class="controls">
+          <button id="allBtn">All Posts</button>
+          <button id="myBtn">My Private</button>
+          <button id="logoutBtn">Logout</button>
+        </div>
+
+        <div id="postsList"></div>
       </div>
-
-      <form id="postForm" onsubmit="return false;">
-        <div class="input"><input id="postName" type="text" placeholder="Post Title" required /></div>
-        <div class="input"><input id="postDesc" type="text" placeholder="Description" required /></div>
-        <label class="small" style="display:flex;align-items:center;gap:8px;">
-          <input type="checkbox" id="privateChk" /> Private Post
-        </label>
-        <button id="createBtn" class="btn" style="margin-top:10px;">Create Post</button>
-        <p id="msg"></p>
-      </form>
-
-      <div class="controls">
-        <button id="allBtn">All Posts</button>
-        <button id="myBtn">My Private</button>
-        <button id="logoutBtn">Logout</button>
-      </div>
-
-      <div id="postsList"></div>
     </div>
-  </div>
 
-  <script type="module">
-    import { supabase } from "./supabase.js";
+    <script type="module">
+      import { supabase } from "./supabase.js";
 
-    const postName = document.getElementById("postName");
-    const postDesc = document.getElementById("postDesc");
-    const privateChk = document.getElementById("privateChk");
-    const createBtn = document.getElementById("createBtn");
-    const msg = document.getElementById("msg");
-    const postsList = document.getElementById("postsList");
-    const allBtn = document.getElementById("allBtn");
-    const myBtn = document.getElementById("myBtn");
-    const logoutBtn = document.getElementById("logoutBtn");
+      const postName = document.getElementById("postName");
+      const postDesc = document.getElementById("postDesc");
+      const privateChk = document.getElementById("privateChk");
+      const createBtn = document.getElementById("createBtn");
+      const msg = document.getElementById("msg");
+      const postsList = document.getElementById("postsList");
+      const allBtn = document.getElementById("allBtn");
+      const myBtn = document.getElementById("myBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
 
-    let currentUser = null;
+      let currentUser = null;
 
-    // 🧠 Get current user
-    async function getUser() {
-      const { data, error } = await supabase.auth.getUser();
-      if (error || !data.user) {
-        window.location.href = "login.html";
-        return;
-      }
-      currentUser = data.user;
-      loadAllPosts();
-    }
-
-    // 🪄 Create post
-    createBtn.addEventListener("click", async () => {
-      if (!currentUser) return;
-
-      const name = postName.value.trim();
-      const description = postDesc.value.trim();
-      const is_private = privateChk.checked;
-
-      if (!name || !description) {
-        msg.textContent = "Please enter both fields.";
-        return;
-      }
-
-      msg.textContent = "Creating post...";
-      const { error } = await supabase.from("posts").insert([
-        {
-          user_id: currentUser.id,
-          name,
-          description,
-          is_private,
-        },
-      ]);
-
-      if (error) {
-        msg.textContent = error.message;
-      } else {
-        msg.textContent = "Post created!";
-        postName.value = "";
-        postDesc.value = "";
-        privateChk.checked = false;
+      // 🧠 Get current user
+      async function getUser() {
+        const { data, error } = await supabase.auth.getUser();
+        if (error || !data.user) {
+          window.location.href = "login.html";
+          return;
+        }
+        currentUser = data.user;
         loadAllPosts();
       }
-    });
 
-    // 📦 Fetch all public posts
-    async function loadAllPosts() {
-      const { data, error } = await supabase
-        .from("posts")
-        .select("id, name, description, is_private, user_id, created_at")
-        .eq("is_private", false)
-        .order("created_at", { ascending: false });
+      // 🪄 Create post
+      createBtn.addEventListener("click", async () => {
+        if (!currentUser) return;
 
-      if (error) {
-        postsList.innerHTML = "<p class='error'>Error loading posts.</p>";
-      } else {
-        renderPosts(data);
+        const name = postName.value.trim();
+        const description = postDesc.value.trim();
+        const is_private = privateChk.checked;
+
+        if (!name || !description) {
+          msg.textContent = "Please enter both fields.";
+          return;
+        }
+
+        msg.textContent = "Creating post...";
+        const { error } = await supabase.from("posts").insert([
+          {
+            user_id: currentUser.id,
+            name,
+            description,
+            is_private,
+          },
+        ]);
+
+        if (error) {
+          msg.textContent = error.message;
+        } else {
+          msg.textContent = "Post created!";
+          postName.value = "";
+          postDesc.value = "";
+          privateChk.checked = false;
+          loadAllPosts();
+        }
+      });
+
+      // 📦 Fetch all public posts + likes
+      async function loadAllPosts() {
+        const { data: posts, error } = await supabase
+          .from("posts")
+          .select("id, name, description, user_id, is_private, created_at")
+          .eq("is_private", false)
+          .order("created_at", { ascending: false });
+
+        if (error) {
+          postsList.innerHTML = "<p class='error'>Error loading posts.</p>";
+          return;
+        }
+
+        postsList.innerHTML = "";
+        for (const post of posts) {
+          await renderPost(post);
+        }
       }
-    }
 
-    // 🧍‍♂️ Fetch my private posts
-    async function loadMyPosts() {
-      if (!currentUser) return;
-      const { data, error } = await supabase
-        .from("posts")
-        .select("id, name, description, is_private, created_at")
-        .eq("user_id", currentUser.id)
-        .eq("is_private", true)
-        .order("created_at", { ascending: false });
+      // 🧍‍♂️ Fetch my private posts
+      async function loadMyPosts() {
+        if (!currentUser) return;
+        const { data: posts, error } = await supabase
+          .from("posts")
+          .select("id, name, description, is_private, created_at")
+          .eq("user_id", currentUser.id)
+          .eq("is_private", true)
+          .order("created_at", { ascending: false });
 
-      if (error) {
-        postsList.innerHTML = "<p class='error'>Error loading posts.</p>";
-      } else {
-        renderPosts(data);
+        if (error) {
+          postsList.innerHTML = "<p class='error'>Error loading posts.</p>";
+        } else {
+          postsList.innerHTML = "";
+          posts.forEach(renderPost);
+        }
       }
-    }
 
-    // 🧱 Render posts
-    function renderPosts(posts) {
-      if (!posts.length) {
-        postsList.innerHTML = "<p class='small'>No posts yet.</p>";
-        return;
+      // 🧱 Render single post (with likes)
+      async function renderPost(p) {
+        // Fetch like count
+        const { count } = await supabase
+          .from("likes")
+          .select("*", { count: "exact", head: true })
+          .eq("post_id", p.id);
+
+        // Check if current user liked
+        const { data: liked } = await supabase
+          .from("likes")
+          .select("*")
+          .eq("post_id", p.id)
+          .eq("user_id", currentUser?.id);
+
+        const isLiked = liked && liked.length > 0;
+
+        // ✅ Get liked user emails from likes table itself
+        const { data: likedUsers } = await supabase
+          .from("likes")
+          .select("user_email")
+          .eq("post_id", p.id);
+
+        const likedEmails =
+          likedUsers && likedUsers.length > 0
+            ? likedUsers.map((l) => l.user_email).filter(Boolean)
+            : [];
+
+        const div = document.createElement("div");
+        div.className = "post-card";
+        div.innerHTML = `
+      <h3>${p.name}</h3>
+      <p class="big" style=" display: flex;
+      align-items: center;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--glass);
+      color: var(--accent);
+      border: 1px solid transparent;">${p.description}</p>
+      <p class="small">${
+        p.is_private ? "🔒 Private" : "🌐 Public"
+      } — ${new Date(p.created_at).toLocaleString()}</p>
+      ${
+        !p.is_private
+          ? `<button data-id="${p.id}" class="like-btn ${
+              isLiked ? "liked" : ""
+            }">${isLiked ? "❤️" : "🤍"} Like (${count})</button>`
+          : ""
       }
-      postsList.innerHTML = posts
-        .map(
-          (p) => `
-          <div class="post-card">
-            <h3>${p.name}</h3>
-            <p>${p.description}</p>
-            <p class="small">${p.is_private ? "🔒 Private" : "🌐 Public"} — ${new Date(p.created_at).toLocaleString()}</p>
-          </div>`
-        )
-        .join("");
-    }
+      ${
+        likedEmails.length
+          ? `<p class="small">Liked by: ${likedEmails.join(", ")}</p>`
+          : ""
+      }
+    `;
+        postsList.appendChild(div);
+      }
 
-    // 🔁 Event listeners for filters
-    allBtn.addEventListener("click", loadAllPosts);
-    myBtn.addEventListener("click", loadMyPosts);
+      // ❤️ Handle like/unlike clicks
+      postsList.addEventListener("click", async (e) => {
+        const btn = e.target.closest(".like-btn");
+        if (!btn) return;
 
-    // 🚪 Logout
-    logoutBtn.addEventListener("click", async () => {
-      await supabase.auth.signOut();
-      window.location.href = "login.html";
-    });
+        const postId = btn.dataset.id;
+        const isLiked = btn.classList.contains("liked");
 
-    // Initialize
-    getUser();
-  </script>
-</body>
+        if (!currentUser) {
+          alert("Please login first!");
+          return;
+        }
+
+        if (isLiked) {
+          await supabase
+            .from("likes")
+            .delete()
+            .eq("post_id", postId)
+            .eq("user_id", currentUser.id);
+        } else {
+          await supabase.from("likes").insert([
+            {
+              post_id: postId,
+              user_id: currentUser.id,
+              user_email: currentUser.email, // ✅ add email here
+            },
+          ]);
+        }
+
+        loadAllPosts(); // refresh list
+      });
+
+      // 🔁 Buttons
+      allBtn.addEventListener("click", loadAllPosts);
+      myBtn.addEventListener("click", loadMyPosts);
+
+      // 🚪 Logout
+      logoutBtn.addEventListener("click", async () => {
+        await supabase.auth.signOut();
+        window.location.href = "login.html";
+      });
+
+      // Start
+      getUser();
+    </script>
+  </body>
 </html>
